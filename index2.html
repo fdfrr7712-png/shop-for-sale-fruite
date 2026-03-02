@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="">
+    <title>Fresh Fruit</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- AOS Scrool animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- fontalsum -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
+        rel="stylesheet">
+    <!-- Typing -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- fontAwsume -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- gsap -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="./animation.js"></script>
+    <style>
+        body {
+            font-family: "Google Sans Flex", sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="bg-white/30 backdrop:blur-md shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-5 flex justify-between items-center">
+            <!-- Logo -->
+            <span class="text-3xl font-bold">Fresh Fruits</span>
+
+            <!-- Menu Button for Mobile -->
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+
+
+
+            <!-- Menu Links -->
+            <ul id="menu" class="hidden md:flex space-x-9 text-md ">
+                <li><a href="#Home"
+                        class="relative text-black after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">Home</a>
+                </li>
+                <li><a href="#about"
+                        class="relative text-black after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-blue-500 after:transition-all after:duration-300 hover:after:w-full ">About</a>
+                </li>
+                <li><a href="#Products"
+                        class="relative text-black after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">Products</a>
+                </li>
+
+                <li><a href="#contace"
+                        class="relative text-black after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all  after:duration-500 hover:after:w-full">Contact</a>
+                </li>
+            </ul>
+
+            <div>
+                <i id="bell"
+                    class="fa-solid fa-bell text-black text-2xl cursor-pointer relative hover:scale-105 duration-500 hover:shadow-md">
+
+                    <span id="badge" class="absolute -top-2 -right-3 bg-red-500 text-white text-xs px-2 rounded-full">
+                        3
+                    </span>
+
+                </i>
+                <!-- DROPDOWN -->
+                <div id="messages" class="absolute right-0 mt-4 w-72 bg-white rounded-lg shadow-lg
+        opacity-0 scale-95 translate-y-2
+          pointer-events-none
+          transition-all duration-300">
+
+                    <div class="p-3 border-b font-bold">Notifications</div>
+
+                    <div class="p-3 hover:bg-gray-100"><i class="fa-regular fa-message"></i> Do you want to orders</div>
+                    <div class="p-3 hover:bg-gray-100"> <i class="fa-solid fa-money-bill"></i> discount 90%</div>
+                    <div class="p-3 hover:bg-gray-100"><i class="fa-solid fa-paper-plane"></i> Your order shipped</div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Mobile Menu -->
+        <ul id="mobile-menu" class="md:hidden hidden flex-col px-4 pb-4 space-y-3 bg-white ">
+            <li><a href="#home" class="block hover:text-blue-500">Home</a></li>
+            <li><a href="#" class="block hover:text-blue-500">About</a></li>
+            <li><a href="#" class="block hover:text-blue-500">Products</a></li>
+            <li><a href="#contace" class="block hover:text-blue-500">Contact</a></li>
+        </ul>
+
+
+
+
+    </nav>
+
+    <!-- hersection -->
+
+    <section class=" h-screen bg-cover bg-center relative "
+        style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Culinary_fruits_front_view.jpg/500px-Culinary_fruits_front_view.jpg">
+
+        <div class="container mx-auto px-4 text-center  ">
+
+            <div class="py-20 px-3 ">
+
+                <div class="space-x-4 items-center ">
+
+                    <h1 class=" text-7xl font-bold mt-20 mb-8 text-white ">Welcome to Fresh Fruits<span id="typing"
+                            class="text-orange-500"></span></h1>
+
+                    <p class="text-green-600  font-bold mb-10 text-4xl ">We has a lot for fruite please Order
+                        Now!<br>eos
+                        aspernatur
+                        officiis
+                        cumque, dolorum quas!</p>
+                    <button
+                        class="py-4 px-8 bg-orange-500 hover:scale-105 duration-500 hover:shadow-white text-white rounded  ">Shop
+                        Now</button>
+                    <button
+                        class="py-4 px-8  hover:shadow-white text-white rounded hover:bg-blue-500   border focus:ring focus:outline-none focus:border-none duration-700  cursor-pointer">Shop
+                        Now</button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center py-3 px-3">
+
+
+                <img class="w-screen top-0 left-0 bg-cover " src="./food.png" alt="">
+            </div>
+        </div>
+    </section>
+
+
+    <section class="  px-20 bg-pink-100 py-20  ">
+        <div class="container mx-auto px-4 flex justify-center items-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 justify-center items-center relative">
+                <!-- item1 -->
+                <div data-aos="fade-up"
+                    class="flex space-x-8 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                         after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                    <div class="flex space-x-4 ">
+                        <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+
+                            <!-- feature1 -->
+                            <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-400   rounded-full ">
+                                <i class="fa-solid fa-arrows-rotate text-3xl py-3 px-3"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold">Free Shipping</span>
+                            <p class="text-sm text-gray-500">When order over $75</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- item2 -->
+                <div data-aos="fade-down"
+                    class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                        after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                    <div class="flex space-x-4 ">
+                        <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+
+                            <!-- feature2 -->
+
+                            <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-400   rounded-full ">
+                                <i class="fa-solid fa-arrows-rotate text-3xl py-3 px-3"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold">24/7 Support</span>
+                            <p class=" text-sm text-gray-500">Get support all day</p>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- item3 -->
+                <div data-aos="fade-up"
+                    class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                            after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full ">
+                    <div class="flex space-x-4 ">
+
+                        <!-- feature3 -->
+
+                        <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+                            <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-400   rounded-full ">
+                                <i class="fa-regular fa-folder-closed text-3xl py-3 px-3"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold">
+                                Refund</span>
+                            <p class="text-sm text-gray-500">Get refund within 3 days!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- roler -->
+    <div class="w-full justify-center items-center px-2 flex  ">
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center w-full">
+            <p>@Copyright 2030,All right Recovers</p>
+        </div>
+    </div>
+
+    <!-- product -->
+
+    <section id="Products" class=" bg-gray-400 h-full mb-8 ">
+        <div class="container mx-auto px-4  justify-center items-center ">
+            <div class=" px-4 text-center items-center mt-30 ">
+                <div class="px-5 py-20  items-center">
+                    <h1 class="text-4xl font-bold"> <span class="text-orange-500 ">Our</span> Products</h1>
+                    <p class="mt-8 text-gray-500">Lorem ipsum dolor sit amet, consectetur adipisicing elit.<br> Aliquid,
+                        fuga quas itaque eveniet beatae optio.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 ">
+                <!-- iem1 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative ">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://themewagon.github.io/fruitkha/assets/img/products/product-img-1.jpg"
+                                    alt="">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Strawberry</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">85$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">50%</span>
+                    </div>
+                </div>
+                <!-- item2 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://themewagon.github.io/fruitkha/assets/img/products/product-img-2.jpg"
+                                    alt="bery">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Berry</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">70$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class="  absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">75%</span>
+                    </div>
+                </div>
+                <!-- item3 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://themewagon.github.io/fruitkha/assets/img/products/product-img-3.jpg"
+                                    alt="lemon">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Lemon</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">35$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">25%</span>
+                    </div>
+                </div>
+                <!-- item4 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://m.media-amazon.com/images/S/assets.wholefoodsmarket.com//content/61/d6/0fa2a5cc43b4aa283a2c5175c4b9/mango._TTW_._CR0,0,720,720_._SR580,580_._QL100_.jpg"
+                                    alt="lemon">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Mango</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">25$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">90%</span>
+                    </div>
+                </div>
+                <!-- item5 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG_t6MrxoWHObyRXzeIqkOfWLwdA6prHBVMw&s">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Orange</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">15$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">55%</span>
+                    </div>
+                </div>
+                <!-- item6 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="data:image/jpeg;base64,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">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Durain</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">100$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">15%</span>
+                    </div>
+                </div>
+                <!-- item7 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://riverkwairesotel.net/wp-content/uploads/2020/02/dragon-thai-fruits.png.webp">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Du dragon</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">35$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">85%</span>
+                    </div>
+                </div>
+                <!-- item8 -->
+                <div class="flex space-x-5 items-center justify-center">
+                    <div data-aos="zoom-in-up" data-aos-duration="1000" data-aos-delay="300"
+                        class="w-[300px] h-[500px] hover:shadow-md  shadow-lg rounded bg-white hover:scale-105 duration-700 relative">
+                        <div class="h-40 p-5 items-center md:w-full">
+                            <div class="   hover:scale-105 duration-500  rounded-md">
+                                <img class="mb-8 bg-cover"
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGKGaSaqA7y3z7bRZZvvIAIw1wXP2FSCjwxA&s">
+                            </div>
+                            <div class="justify-center items-center text-center">
+                                <h1 class="text-2xl font-bold">Grapes</h1>
+                                <p class="text-md mb-3">Per Kg</p>
+                                <p class="text-3xl font-bold ">5$</p>
+                                <button class="py-3 px-6 border rounded-full text-white bg-orange-500 mt-4 focus:ring focus:outline-none hover:bg-gray-950 hover:scale-105
+                                                       duration-500  "><i class="fa-solid fa-cart-shopping"></i> Add
+                                    Card</button>
+                            </div>
+                        </div>
+                        <span class=" absolute py-1 px-5 rounded-full bg-red-600 text-white mx-5 top-9  ">95%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- about -->
+    <section id="about" class="bg-gray-600 w-[full] p-20">
+        <div class="container mx-auto px-4 flex justify-center items-center ">
+            <div data-aos="fade-in" data-aos-delay="300" class="text-center justify-center items-center py-20">
+                <p class="text-lg tracking-widest text-orange-600 mb-8  ">WE SALE FRESH FRUITE</p>
+                <h1 class="text-5xl font-bold text-white mb-5 ">About Us</h1>
+            </div>
+        </div>
+    </section>
+    <!-- about -->
+
+    <section id="about" class="bg-white w-[full] ">
+        <h1 data-aos="zoom-in-up" data-aos-delay="600" class="text-5xl font-bold text-center mt-10 ">Why <span
+                class="text-orange-600  ">Fresh Fruite</span></h1>
+        <div class="contaner mx-auto px-3  flex justify-center items-center">
+            <div class="mt-20">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gab-8 space-x-8 px-5  justify-center items-center mb-20">
+
+                    <!-- item1 -->
+                    <div class="flex items-center space-x-4 py-5">
+                        <div data-aos="fade-right" data-aos-delay="600"
+                            class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                          after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                            <div class="flex space-x-5  ">
+                                <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/10053/10053703.png" alt="">
+                                </div>
+                            </div>
+                            <div class="py-4 overflow-hidden">
+                                <span class="text-lg font-bold">Home Delivery</span>
+                                <p class=" text-sm text-gray-500">
+                                    sit voluptatem accusantium dolore mque laudantium,<br> totam rem aperiam, eaque ipsa
+                                    quae ab illo.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- item2 -->
+                    <div class="flex items-center space-x-4 py-5">
+                        <div data-aos="fade-left" data-aos-delay="600"
+                            class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                          after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                            <div class="flex space-x-5  ">
+                                <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-400   rounded-full ">
+                                    <i class="fa-solid fa-money-bill text-3xl px-3 py-3"></i>
+                                </div>
+                            </div>
+                            <div class="py-4 overflow-hidden">
+                                <span class="text-lg font-bold">Best Price</span>
+                                <p class=" text-sm text-gray-500">
+                                    sit voluptatem accusantium dolore mque laudantium,<br> totam rem aperiam, eaque ipsa
+                                    quae ab illo.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- item3 -->
+                    <div class="flex items-center space-x-4 py-5 ">
+                        <div data-aos="fade-down" data-aos-delay="600"
+                            class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                          after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                            <div class="flex space-x-5  ">
+                                <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+                                    <div
+                                        class="w-[60px] h-[60px] border-2 border-dotted text-orange-400  rounded-full ">
+                                        <i class="fa-solid fa-briefcase text-3xl px-3 py-3"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="py-4 overflow-hidden">
+                                <span class="text-lg font-bold">Custom Box</span>
+                                <p class=" text-sm text-gray-500">
+                                    sit voluptatem accusantium dolore mque laudantium,<br> totam rem aperiam, eaque ipsa
+                                    quae ab illo.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- item4 -->
+                    <div class="flex items-center space-x-4 ">
+                        <div data-aos="fade-right" data-aos-delay="600"
+                            class="flex space-x-5 items-center px-5 shadow hover:scale-105 duration-500 hover:shadow-md relative
+                          after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full">
+                            <div class="flex space-x-5  ">
+                                <div class="w-[60px] h-[60px] border-2 border-dotted text-orange-700   rounded-full ">
+                                    <div
+                                        class="w-[60px] h-[60px] border-2 border-dotted text-orange-400   rounded-full ">
+                                        <i class="fa-solid fa-arrows-rotate text-3xl py-3 px-3"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="py-4 overflow-hidden">
+                                <span class="text-lg font-bold">Quick Refund</span>
+                                <p class=" text-sm text-gray-500">
+                                    sit voluptatem accusantium dolore mque laudantium,<br> totam rem aperiam, eaque ipsa
+                                    quae ab illo.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="bg-orange-400  ">
+            <div class="py-10 px-10">
+                <h1 class="text-4xl text-center font-bold text-white   ">Services</h1>
+            </div>
+            <!-- item1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8  px-20  py-20 overflow-hidden w-[full]  ">
+                <div class="flex justify-center items-center mb-5">
+                    <h1 class="text-5xl font-bold px-4 font-mono text-white">December sale is on! <br> with big <span
+                            id="ty" class="text-orange-500"></span>
+                        <p class="text-7xl mt-5 text-center"> <span class="text-xl ">Free </span> <span
+                                class="text-orange-500">50%</span> <span class="text-xl font-mono font-bold">Delivery
+                            </span></p>
+                    </h1>
+                </div>
+
+                <div class="flex justify-center items-center py-10 px-5 hover:scale-105 duration-700">
+                    <img data-aos="zoom-in-up" data-aos-delay="500" class="w-[800px]  rounded bg-cover sm:w-screen md:h-96
+                      " src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiamKY-e-CQ-3sgQf5IjHB2bmVFKr9280YPA&s"
+                        alt="">
+                </div>
+
+
+            </div>
+            <!-- item2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8  px-20  py-20 overflow-hidden w-[full]  ">
+
+                <div class="flex justify-center items-center py-10 px-5">
+                    <img data-aos="fade-right" data-aos-delay="500"
+                        class="w-[800px]  rounded bg-cover sm:w-screen md:h-96  hover:scale-105 duration-700"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmFP2n_nogMiQm24-g53ON7yZq-KCjgnzLlw&s"
+                        alt="">
+                </div>
+                <div class="flex justify-center items-center mb-5">
+                    <h1 class="text-5xl font-bold px-4 font-mono text-white ">Frebruary sale is on! <br> with big Fruit
+                        <span id="ty" class="text-orange-500"></span>
+                        <p class="text-7xl mt-5 text-center"> <span class="text-xl ">Free </span> <span
+                                class="text-orange-500">100%</span> <span class="text-xl font-mono font-bold">Delivery
+                            </span></p>
+                    </h1>
+                </div>
+
+
+                <!-- img2 -->
+                <div class="flex justify-center items-center py-10 px-5">
+                    <img data-aos="fade-up" data-aos-delay="500"
+                        class="w-[800px]  rounded bg-cover sm:w-screen md:h-96  hover:scale-105 duration-700"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFuU9rHS8ROQ7Tw-7DIG9Sf6lt6k47UrXttg&s"
+                        alt="">
+                </div>
+                <div class="flex justify-center items-center mb-5">
+                    <h1 class="text-5xl font-bold px-4 font-mono text-white ">January Export Orange! <br> with big Fruit
+                        <span id="ty" class="text-orange-500"></span>
+                        <p class="text-7xl mt-5 text-center"> <span class="text-xl ">Free </span> <span
+                                class="text-orange-500">95%</span> <span class="text-xl font-mono font-bold">Delivery
+                            </span></p>
+                    </h1>
+                </div>
+
+                <!-- img3 -->
+                <div class="flex justify-center items-center py-10 px-5">
+                    <img data-aos="fade-left" data-aos-delay="400"
+                        class="w-[800px]  rounded bg-cover sm:w-screen md:h-96  hover:scale-105 duration-700"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb8pOojAEhqtRfCks1g-qoZQStlPtMbDrJ-Q&s"
+                        alt="">
+                </div>
+                <div class="flex justify-center items-center mb-5">
+                    <h1 class="text-5xl font-bold px-4 font-mono text-white ">March Export Apples! <br> with big Fruit
+                        <span id="ty" class="text-orange-500"></span>
+                        <p class="text-7xl mt-5 text-center"> <span class="text-xl ">Free </span> <span
+                                class="text-orange-500">85%</span> <span class="text-xl font-mono font-bold">Delivery
+                            </span></p>
+                    </h1>
+                </div>
+
+                <!-- img4 -->
+                <div class="flex justify-center items-center py-10 px-5">
+                    <img data-aos="fade-right" data-aos-delay="500"
+                        class="w-[800px]  rounded bg-cover sm:w-screen md:h-96  hover:scale-105 duration-700"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgXjne-Hj3R2G2u6cTxsuZ5hR2FK0f8637hQ&s"
+                        alt="">
+                </div>
+                <div class="flex justify-center items-center mb-5">
+                    <h1 class="text-5xl font-bold px-4 font-mono text-white "> Export Orange! <br> with big Fruit <span
+                            id="ty" class="text-orange-500"></span>
+                        <p class="text-7xl mt-5 text-center"> <span class="text-xl ">Free </span> <span
+                                class="text-orange-500">95%</span> <span class="text-xl font-mono font-bold">Delivery
+                            </span></p>
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contace" class="bg-gray-600 w-[full] p-20">
+        <div class="container mx-auto px-4 flex justify-center items-center ">
+            <div class="text-center justify-center items-center py-20">
+                <p data-aos="right" class="text-lg tracking-widest text-orange-600 mb-8  ">WE SALE FRESH FRUITE</p>
+                <h1 data-aos="fade-left" class="text-5xl font-bold text-white mb-5 ">Cotace Us</h1>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contace "
+        class=" max-h-screen bg-gray-300 py-16 shadow-lg flex items-center justify-center  px-5 mb-10 overflow-hidden rounded-md ">
+
+        <div class="container mx-auto py-16   ">
+            <div class=" min-w-6xl w-full grid md:grid-cols-2 glass gap-2 rounded-lg">
+                <div class="flex items-center space-x-3">
+                    <div class="px-16 items-center justify-center">
+
+                        <h1 class="text-4xl font-serif mb-4 text-amber-950 font-bold mt-8 ">Wellcom to login <i
+                                class="fa-solid fa-mug-saucer" style="color: rgb(95, 44, 21)"></i> </h1>
+                        <p class="text-md  text--500 mb-5">Welcome to us what do you want to orders from <span
+                                class="font-bold text-gray-900">Fresh Coffee</span> send me a message for talking now...
+                        </p>
+
+                        <div class="text-md text-gray-600 space-y-3 mb-5 ">
+                            <p><i class="fa-solid fa-location-dot text-red-600 "></i> Siem Reap Citty</p>
+                            <p><i class="fa-solid fa-phone text-green-500"></i> +855 68473057</p>
+                            <p> <i class="fa-solid fa-envelope" style="color: rgb(95, 44, 21);"> </i>
+                                longdyCoffe@gmail.com</p>
+                        </div>
+
+                        <div>
+                            <div class="flex space-x-4 mb-2 text-2xl   ">
+                                <a class="hover:scale-125 transtion duration-700" href="#"><i
+                                        class="fa-solid fa-earth-americas" style="color: rgb(0, 125, 223);"></i></a>
+                                <a class="hover:scale-125 transtion duration-700" href="#"><i
+                                        class="fa-brands fa-facebook" style="color: rgb(0, 125, 223);"></i></a>
+                                <a class="hover:scale-125 transtion duration-700" href="#"><i
+                                        class="fa-brands fa-facebook-messenger"
+                                        style="color: rgb(0, 125, 223);"></i></a>
+                                <a class="hover:scale-125 transtion duration-700" href="#"><i
+                                        class="fa-brands fa-telegram" style="color: rgb(0, 143, 255);"></i></a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-full w-96 mx-8 px-4">
+                    <form class="space-y-4">
+                        <div class="py-5 px-4 ">
+                            <div class="mb-4">
+                                <input type="text" placeholder="Your name"
+                                    class="   w-full p-3 rounded-xl border focus:ring-2 focus:ring-gray-500 outline-none bg-white/70 mb-5">
+                                <input type="email" placeholder="Your Email"
+                                    class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gray-500 outline-none bg-white">
+                                <input type="password" placeholder="Your Password"
+                                    class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-gray-500 outline-none bg-white mt-4">
+
+                            </div>
+                            <textarea name="" id="" placeholder="Your messagae"
+                                class="w-full py-15 rounded-xl border focus:ring focus:ring-gray-700 focus:outline-none bg-white ">
+
+                         </textarea>
+
+                            <button
+                                class="w-full py-2 bg-blue-500 hover:bg-red-700 transtion focus:bg-blue-500 focus:outline-none focus:ring-400 text-white font-bold rounded-xl hover:scale-105  duration-700">Send
+                                Message</button>
+                        </div>
+                </div>z
+                </form>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-500 w-screen py-20">
+
+        <div class="container mx-auto px-4 justify-center items-center">
+            <h1 data-aos="fade-left" data-aos-delay="400" class="text-center text-4xl font-bold"><i
+                    class="fa-solid fa-location-dot text-orange-500"></i> Find Our
+                Location</h1>
+        </div>
+    </section>
+    <!-- logaction -->
+    <div class="w-full h-[700px] rounded-xl overflow-hidden shadow-lg mb-5">
+        <iframe class="w-full h-full" src="https://www.google.com/maps?q=Phnom+Penh&output=embed">
+        </iframe>
+    </div>
+
+    <footer class="bg-gray-800 text-gray-200 w-full">
+        <div class="container mx-auto px-4 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <!-- Logo & Description -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Fresh Fruite</h2>
+                    <p class="text-gray-400">Welcome to Fresh Fruite - Your daily dose of fresh and healthy fruits
+                        delivered straight to your door.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white">Home</a></li>
+                        <li><a href="#Shop" class="hover:text-white">Shop</a></li>
+                        <li><a href="#about" class="hover:text-white">About</a></li>
+                        <li><a href="#contace" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Fruits</a></li>
+                        <li><a href="#" class="hover:text-white">Vegetables</a></li>
+                        <li><a href="#" class="hover:text-white">Juices</a></li>
+                        <li><a href="#" class="hover:text-white">Organic</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Contact Us</h4>
+                    <p class="text-gray-400 mb-2"> <i class="fa-solid fa-location-dot text-orange-500"></i> Phnom Penh,
+                        Cambodia</p>
+                    <p class="text-gray-400 mb-2"><i class="fa-solid fa-envelope text-orange-500"></i>
+                        info@freshfruite.com</p>
+                    <p class="text-gray-400"><i class="fa-solid fa-phone text-orange-500"></i> +855 12 345 678</p>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-sm">
+                &copy; 2026 Fresh Fruite. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+
+
+</body>
+<script>
+    const menuBar = document.getElementById("menu-btn");
+    const meneMobile = document.getElementById("mobile-menu");
+
+    menuBar.addEventListener("click", () => {
+        meneMobile.classList.toggle("hidden");
+    });
+</script>
+
+<script>
+
+    const bell = document.getElementById("bell");
+    const box = document.getElementById("messages");
+
+    bell.addEventListener("click", () => {
+
+        box.classList.toggle("opacity-0");
+        box.classList.toggle("scale-95");
+        box.classList.toggle("translate-y-2");
+        box.classList.toggle("pointer-events-none");
+
+    });
+
+</script>
+
+<script>
+    new Typed('#typing', {
+        strings: ['2026'],
+        typeSpeed: 50,
+        backSpeed: 50,
+        loop: true,
+    });
+
+    new Typed('#ty', {
+        strings: ['Dicount...'],
+        typeSpeed: 50,
+        backSpeed: 50,
+        loop: true,
+    })
+
+</script>
+
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 120,
+        easing: "ease-in-out",
+    })
+</script>
+
+</html>
